@@ -1,0 +1,4 @@
+interface:
+  display_name: "蜂群工程协作"
+  short_description: "按任务依赖分配子智能体，协调并行开发、独立审查、验证和回退"
+  default_prompt: "使用 $swarm-engineering 完成以下工程任务，按需并行分工，整合后验证结果并说明回退方式。"

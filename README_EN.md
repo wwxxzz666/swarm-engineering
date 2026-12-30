@@ -63,7 +63,11 @@ back only this change.
 
 The lead checks existing changes, assigns model tiers and reasoning effort where supported (recording actual settings, escalations, or inherited defaults), coordinates one writer per file, and verifies the integrated result. For critical changes, an agent outside the implementation team reviews the diff. The final report distinguishes tested behavior from remaining gaps.
 
-Simple tasks may use one agent. Parallel work can consume more tokens, and coordination costs can outweigh time savings; right-sizing subagent models and effort helps avoid unnecessary waste when the host supports it.
+By default, only the lead creates and schedules subagents. When a task finishes or stalls, the lead reassesses dependencies and reassigns work as needed. Before handing off a file, the lead confirms that the previous writer has stopped editing it.
+
+When agents disagree, the lead checks the evidence and runs the smallest permitted test that can distinguish their explanations. For example, if agents disagree about whether a slow request is waiting on a database or model inference, compare timings for both stages of the same request. If those timings are missing, report what still needs to be measured.
+
+Simple tasks may use one agent. Parallel work can consume more tokens, and coordination costs can outweigh time savings. Matching model and effort to each task can reduce unnecessary work when the host supports it.
 
 ## License
 
